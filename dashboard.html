@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Full Stack AI Lab</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+      }
+      .auth-container {
+        width: 500px;
+        margin: 60px auto;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      h1 {
+        margin-bottom: 10px;
+      }
+      .alert-success {
+        color: green;
+        margin-bottom: 10px;
+      }
+      .alert-error {
+        color: red;
+        margin-bottom: 10px;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #dc3545;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+      }
+      .btn:hover {
+        background-color: #c82333;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <h1>Welcome to Dashboard</h1>
+
+      <p>You are logged in as <strong>{{ email }}</strong></p>
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert-{{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+  </body>
+</html>
